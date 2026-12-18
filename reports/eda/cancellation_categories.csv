@@ -1,0 +1,6 @@
+CancellationCategory,TotalCustomers,GrossSpending,CancellationValue,NetSpending,CustomerPercentage
+No Cancellation,3367,3156089.18,0.0,3156089.18,57.28
+Low Cancellation,2136,12483220.21,299257.13,12183963.08,36.34
+Moderate Cancellation,225,1047094.3,173048.63,874045.67,3.83
+High Cancellation,79,194288.14,73620.65,120667.49,1.34
+Very High Cancellation,71,494112.42,477836.9,16275.52,1.21

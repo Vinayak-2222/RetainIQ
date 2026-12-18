@@ -6,3 +6,6 @@ data/raw/
 data/processed/
 models/
 .env
+# Customer-level EDA reports
+reports/eda/customer_spending.csv
+reports/eda/customer_cancellation_summary.csv

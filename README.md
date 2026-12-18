@@ -2,7 +2,7 @@
 
 ### Customer Segmentation & Retention Intelligence
 
-An end-to-end Data Science project that analyzes customer purchasing behavior, predicts churn, estimates customer lifetime value and recommends business retention strategies.
+An end-to-end Data Science project designed to analyze customer purchasing behavior, predict churn, estimate customer lifetime value and recommend business retention strategies.
 
 ## Objectives
 
@@ -26,15 +26,17 @@ Online Retail II – UCI Machine Learning Repository
 
 Source: https://archive.ics.uci.edu/dataset/502/online+retail+ii
 
-## Planned Technology Stack
+## Technology Stack
 
-Python, Pandas, NumPy, SQL, Scikit-learn, XGBoost, SHAP, Plotly and Streamlit.
+**Currently used:** Python, Pandas, NumPy, Matplotlib, Seaborn, SciPy, Jupyter Notebook, Git and GitHub.
+
+**Planned:** SQL, Scikit-learn, XGBoost, SHAP, Plotly and Streamlit.
 
 ## Project Progress
 
 - [x] Phase 1: Project Setup and Dataset Collection
 - [x] Phase 2: Data Understanding and Cleaning
-- [ ] Phase 3: Exploratory Data Analysis
+- [x] Phase 3: Exploratory Data Analysis
 - [ ] Phase 4: RFM and Customer Segmentation
 - [ ] Phase 5: Retention and Cohort Analysis
 - [ ] Phase 6: Churn Prediction
@@ -128,6 +130,166 @@ Seven additional features were created to support customer behavior and time-bas
 
 **Notebook:** `notebooks/02_data_cleaning.ipynb`
 
+## Phase 3 – Exploratory Data Analysis
+
+Performed comprehensive exploratory data analysis on 779,425 cleaned retail transaction records to understand business performance, customer behavior, product demand, geographical trends and cancellation patterns.
+
+### Analysis Performed
+
+- Business KPI analysis
+- Monthly and yearly sales trends
+- Country-wise sales performance
+- Product performance analysis
+- Customer spending distribution
+- Pareto and revenue concentration analysis
+- Customer purchase frequency analysis
+- Day-wise and hourly sales patterns
+- Cancellation and return analysis
+- Exceptional transaction investigation
+- Sensitivity analysis
+- Business insights and recommendations
+
+### Key Business Metrics
+
+| Metric | Value |
+|---|---:|
+| Cleaned Transactions | 779,425 |
+| Gross Sales | £17,374,804.27 |
+| Validated Cancellation Value | £1,023,763.31 |
+| Net Sales | £16,351,040.96 |
+| Total Customers | 5,878 |
+| Total Purchase Orders | 36,969 |
+| Unique Stock Codes | 4,631 |
+| Countries | 41 |
+| Average Gross Order Value | £469.98 |
+| Average Net Customer Spending | £2,781.74 |
+| Repeat Customers | 4,255 |
+| One-Time Customers | 1,623 |
+| Repeat Customer Rate | 72.39% |
+| Customers With Cancellations | 2,511 |
+| Cancellation Value Rate | 5.89% |
+
+### Key Business Findings
+
+#### Customer Retention
+
+- 72.39% of customers made multiple purchases during the observation period.
+- 1,623 customers purchased only once.
+- One-time customers represent a potential opportunity for second-purchase campaigns.
+
+#### Sales Trends and Seasonality
+
+- Sales increased during September, October and November in both years.
+- November 2010 recorded the highest monthly gross sales of approximately £1.17 million.
+- Comparable January-to-November gross sales declined by approximately 0.06% from 2010 to 2011.
+
+#### Geographical Performance
+
+- The United Kingdom contributed 82.82% of gross sales.
+- International markets contributed 17.18%.
+- The Netherlands recorded high average customer spending among countries with at least 10 customers.
+
+#### Product Performance
+
+- Regency Cakestand 3 Tier generated the highest net merchandise sales.
+- White Hanging Heart T-Light Holder was purchased by 1,490 unique customers.
+- Fully cancelled bulk purchases demonstrated the importance of considering net product sales.
+
+#### Customer Value Concentration
+
+- The top 10% of positive-net-spending customers contributed 63.02% of their combined net spending.
+- The top 20% contributed 76.61%.
+- Customer spending was highly right-skewed, indicating the need for appropriate feature transformations before clustering.
+
+#### Purchase Frequency
+
+- The median customer placed three purchase orders.
+- Frequent buyers represented 22.10% of customers but contributed 73.43% of gross sales.
+- Purchase frequency and gross customer spending showed a positive association.
+
+#### Cancellation Behavior
+
+- Validated cancellations accounted for £1,023,763.31.
+- 42.72% of customers had at least one validated cancellation.
+- Two exceptional fully cancelled bulk purchases contributed £245,653.20, representing 24% of validated cancellation value.
+- Sensitivity analysis showed that excluding these two matched purchase-cancellation pairs reduced the cancellation value rate from 5.89% to 4.54%.
+- Only 71 customers in the Very High Cancellation category contributed 46.67% of validated cancellation value.
+
+### EDA Visualizations
+
+#### Monthly Gross Sales Trend
+
+![Monthly Gross Sales](reports/figures/monthly_sales.png)
+
+#### Country-wise Sales Performance
+
+![Country Sales](reports/figures/country_sales.png)
+
+#### Customer Purchase Behavior
+
+![Repeat Customers](reports/figures/repeat_customers.png)
+
+#### Log-Transformed Customer Spending Distribution
+
+![Customer Spending](reports/figures/customer_spending.png)
+
+#### Gross Sales vs Net Sales
+
+![Gross vs Net Sales](reports/figures/gross_vs_net_sales.png)
+
+#### Customer Cancellation Behavior
+
+![Cancellation Categories](reports/figures/cancellation_categories.png)
+
+### Business Recommendations
+
+- Develop personalized retention strategies for high-value customers.
+- Encourage one-time customers to make additional purchases.
+- Prepare inventory and marketing campaigns before historically strong sales months.
+- Evaluate international market expansion opportunities.
+- Consider net spending and cancellation behavior when evaluating customer value.
+- Maintain relationships with frequent buyers.
+- Investigate exceptional transactions without automatically removing them.
+
+These recommendations represent opportunities for further evaluation rather than proven campaign outcomes.
+
+### Phase 3 Deliverables
+
+- Comprehensive exploratory data analysis notebook
+- Eight generated EDA summary tables
+- Six exported business visualizations
+- Customer spending and purchase frequency analysis
+- Cancellation behavior classification
+- Exceptional transaction investigation
+- Sensitivity analysis
+- Business insights and recommendations
+
+### EDA Summary Tables
+
+| File | Purpose |
+|---|---|
+| business_kpis.csv | Overall business metrics |
+| monthly_sales.csv | Monthly gross sales trends |
+| yearly_sales.csv | Annual gross sales performance |
+| country_sales.csv | Geographical performance |
+| product_sales.csv | Gross product performance |
+| customer_spending.csv | Customer spending and purchase behavior |
+| customer_cancellation_summary.csv | Customer-level cancellation analysis |
+| cancellation_categories.csv | Cancellation category performance |
+
+### Analysis Limitations
+
+- The dataset contains historical transactions from December 2009 to December 2011.
+- December 2011 contains partial-month data.
+- Transactions without customer IDs are excluded from customer-level analysis.
+- Net sales represent gross sales minus validated cancellation values within the analyzed scope, not business profit.
+- Cancellation invoices are not explicitly linked to original purchase invoices.
+- One-time customers are not necessarily churned customers.
+- Historical customer spending is not predicted customer lifetime value.
+- Cancellation categories are manually selected exploratory thresholds.
+- The dataset does not contain explicit churn labels or campaign response information.
+- Observed relationships do not establish causation.
+
 ## Project Structure
 
 ```text
@@ -137,18 +299,49 @@ RetainIQ/
 │   └── processed/
 ├── notebooks/
 │   ├── 01_data_understanding.ipynb
-│   └── 02_data_cleaning.ipynb
+│   ├── 02_data_cleaning.ipynb
+│   └── 03_exploratory_data_analysis.ipynb
 ├── src/
 ├── models/
 ├── reports/
+│   ├── eda/
+│   │   ├── business_kpis.csv
+│   │   ├── monthly_sales.csv
+│   │   ├── yearly_sales.csv
+│   │   ├── country_sales.csv
+│   │   ├── product_sales.csv
+│   │   ├── customer_spending.csv
+│   │   ├── customer_cancellation_summary.csv
+│   │   └── cancellation_categories.csv
 │   └── figures/
+│       ├── monthly_sales.png
+│       ├── country_sales.png
+│       ├── repeat_customers.png
+│       ├── customer_spending.png
+│       ├── gross_vs_net_sales.png
+│       └── cancellation_categories.png
 ├── dashboard/
 ├── .gitignore
 ├── requirements.txt
 └── README.md
 ```
 
-Raw and processed datasets are excluded from version control to avoid committing large data files.
+Raw and processed datasets are excluded from version control to avoid committing large data files. Customer-level EDA exports are intended for local analysis.
+
+## Next Phase
+
+### Phase 4 – RFM Analysis and Customer Segmentation
+
+- Recency, Frequency and Monetary feature engineering
+- Customer-level feature preparation
+- Feature distribution analysis
+- Skewness handling
+- Feature scaling
+- K-Means clustering
+- Elbow method
+- Silhouette score evaluation
+- Customer segment profiling
+- Segment-specific business recommendations
 
 ## Author
 
