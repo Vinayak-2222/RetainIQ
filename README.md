@@ -28,16 +28,16 @@ Source: https://archive.ics.uci.edu/dataset/502/online+retail+ii
 
 ## Technology Stack
 
-**Currently used:** Python, Pandas, NumPy, Matplotlib, Seaborn, SciPy, Jupyter Notebook, Git and GitHub.
+**Currently used:** Python, Pandas, NumPy, Matplotlib, Seaborn, SciPy, Scikit-learn, Joblib, Jupyter Notebook, Git and GitHub.
 
-**Planned:** SQL, Scikit-learn, XGBoost, SHAP, Plotly and Streamlit.
+**Planned:** SQL, XGBoost, SHAP, Plotly and Streamlit.
 
 ## Project Progress
 
 - [x] Phase 1: Project Setup and Dataset Collection
 - [x] Phase 2: Data Understanding and Cleaning
 - [x] Phase 3: Exploratory Data Analysis
-- [ ] Phase 4: RFM and Customer Segmentation
+- [x] Phase 4: RFM and Customer Segmentation
 - [ ] Phase 5: Retention and Cohort Analysis
 - [ ] Phase 6: Churn Prediction
 - [ ] Phase 7: Customer Lifetime Value
@@ -290,6 +290,80 @@ These recommendations represent opportunities for further evaluation rather than
 - The dataset does not contain explicit churn labels or campaign response information.
 - Observed relationships do not establish causation.
 
+## Phase 4 – RFM Analysis and Customer Segmentation
+
+Segmented 5,878 customers using historical purchasing behaviour and K-Means clustering.
+
+### Methodology
+
+- Calculated Recency (days since last purchase as of 2011-12-10), Frequency (unique purchase invoices), and Monetary (gross spending minus validated cancellations).
+- Retained exceptional customers, including zero and negative net spending.
+- Applied log1p to Recency and Frequency and signed log1p to Monetary, followed by StandardScaler.
+- Evaluated cluster counts using the elbow method, Silhouette Score, Davies-Bouldin Index, Calinski-Harabasz Score and stability across random seeds.
+- Selected five clusters for business interpretability and model evaluation; K=2 achieved a higher Silhouette Score.
+- Used PCA for visualization only and assigned rule-based business recommendations.
+- Saved the fitted model, scaler and preprocessing configuration; validated reloaded predictions and tested a reusable prediction function.
+
+### Model Evaluation
+
+| Metric | Result |
+|---|---:|
+| Customers | 5,878 |
+| Clusters | 5 |
+| Silhouette Score | 0.3737 |
+| Davies-Bouldin Index | 0.8466 |
+| Calinski-Harabasz Score | 4221.76 |
+| Inertia | 4550.33 |
+| PCA Explained Variance (2 components) | 92.08% |
+| Reloaded Prediction Consistency | 100% |
+
+### Customer Segments and Business Strategies
+
+| Segment | Customers | Customer Share | Net Monetary Share | Recommended Strategy |
+|---|---:|---:|---:|---|
+| Champions | 1,122 | 19.09% | 71.92% | Loyalty rewards and VIP benefits |
+| At-Risk Customers | 1,391 | 23.66% | 17.34% | Targeted win-back campaigns |
+| Promising Customers | 1,286 | 21.88% | 6.48% | Personalized repeat purchase offers |
+| Inactive Customers | 2,036 | 34.64% | 4.45% | Low-cost reactivation campaigns |
+| Low Net Value / Review | 43 | 0.73% | -0.19% | Review cancellation and transaction history |
+
+Champions account for £11,759,895.47 in historical net spending, while At-Risk Customers account for £2,835,587.47. These figures describe historical value, not predicted future revenue.
+
+### Segmentation Visualizations
+
+#### Customer Distribution
+
+![Customer Segment Distribution](reports/figures/rfm_segment_distribution.png)
+
+#### Net Monetary Contribution
+
+![Net Monetary Contribution](reports/figures/rfm_monetary_contribution.png)
+
+#### PCA Cluster Visualization
+
+![PCA Cluster Visualization](reports/figures/rfm_pca_clusters.png)
+
+### Saved Artifacts
+
+| Artifact | Location |
+|---|---|
+| Notebook | notebooks/04_rfm_customer_segmentation.ipynb |
+| Customer segments | data/processed/customer_segments.csv |
+| Business summary | reports/segmentation/segment_business_summary.csv |
+| K-Means model | models/rfm_kmeans_model.pkl |
+| StandardScaler | models/rfm_scaler.pkl |
+| Preprocessing configuration | models/rfm_preprocessing_config.json |
+
+Customer-level data and model artifacts are stored locally and excluded from version control. The aggregate summary and figures are intended for GitHub.
+
+### Limitations
+
+- Segments describe historical behaviour; at-risk and inactive labels are not confirmed churn outcomes.
+- Net monetary value is not profit or predicted customer lifetime value.
+- Recency and Frequency use positive purchase invoices, including purchases that may later have been cancelled.
+- Campaign recommendations are rule-based and have not been validated against real campaign responses.
+- Prediction consistency verifies reproducibility on the original customers, not accuracy on unseen customers.
+
 ## Project Structure
 
 ```text
@@ -300,7 +374,8 @@ RetainIQ/
 ├── notebooks/
 │   ├── 01_data_understanding.ipynb
 │   ├── 02_data_cleaning.ipynb
-│   └── 03_exploratory_data_analysis.ipynb
+│   ├── 03_exploratory_data_analysis.ipynb
+│   └── 04_rfm_customer_segmentation.ipynb
 ├── src/
 ├── models/
 ├── reports/
@@ -313,13 +388,18 @@ RetainIQ/
 │   │   ├── customer_spending.csv
 │   │   ├── customer_cancellation_summary.csv
 │   │   └── cancellation_categories.csv
+│   ├── segmentation/
+│   │   └── segment_business_summary.csv
 │   └── figures/
 │       ├── monthly_sales.png
 │       ├── country_sales.png
 │       ├── repeat_customers.png
 │       ├── customer_spending.png
 │       ├── gross_vs_net_sales.png
-│       └── cancellation_categories.png
+│       ├── cancellation_categories.png
+│       ├── rfm_segment_distribution.png
+│       ├── rfm_monetary_contribution.png
+│       └── rfm_pca_clusters.png
 ├── dashboard/
 ├── .gitignore
 ├── requirements.txt
@@ -330,18 +410,14 @@ Raw and processed datasets are excluded from version control to avoid committing
 
 ## Next Phase
 
-### Phase 4 – RFM Analysis and Customer Segmentation
+### Phase 5 – Retention and Cohort Analysis
 
-- Recency, Frequency and Monetary feature engineering
-- Customer-level feature preparation
-- Feature distribution analysis
-- Skewness handling
-- Feature scaling
-- K-Means clustering
-- Elbow method
-- Silhouette score evaluation
-- Customer segment profiling
-- Segment-specific business recommendations
+- Identify first purchase cohorts.
+- Calculate monthly customer retention and cohort sizes.
+- Build cohort retention matrices and heatmaps.
+- Analyze repeat purchase behaviour and retention trends.
+- Account for incomplete observation periods.
+- Document business insights and limitations.
 
 ## Author
 
