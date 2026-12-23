@@ -38,7 +38,7 @@ Source: https://archive.ics.uci.edu/dataset/502/online+retail+ii
 - [x] Phase 2: Data Understanding and Cleaning
 - [x] Phase 3: Exploratory Data Analysis
 - [x] Phase 4: RFM and Customer Segmentation
-- [ ] Phase 5: Retention and Cohort Analysis
+- [x] Phase 5: Retention and Cohort Analysis
 - [ ] Phase 6: Churn Prediction
 - [ ] Phase 7: Customer Lifetime Value
 - [ ] Phase 8: Retention Decision Engine
@@ -364,6 +364,89 @@ Customer-level data and model artifacts are stored locally and excluded from ver
 - Campaign recommendations are rule-based and have not been validated against real campaign responses.
 - Prediction consistency verifies reproducibility on the original customers, not accuracy on unseen customers.
 
+## Phase 5 – Customer Retention & Cohort Analysis
+
+**Notebook:** `notebooks/05_retention_cohort_analysis.ipynb`
+
+### Methodology
+
+- Identified first observed purchase cohorts and calculated monthly customer and revenue retention.
+- Used 24 complete monthly cohorts from December 2009 through November 2011; excluded partial December 2011 from monthly retention matrices.
+- Preserved unobserved cohort periods as missing values and calculated weighted retention using eligible cohorts.
+- Analyzed repeat purchases within 30, 60 and 90 days using customers with sufficient follow-up.
+- Examined purchase intervals, observed customer lifespan, tenure, inactivity and historical reactivation.
+- Combined lifecycle features with RFM segments to develop descriptive retention strategies.
+
+### Key Findings
+
+| Metric | Result |
+|---|---:|
+| Total Customers | 5,878 |
+| Repeat Customers | 4,255 |
+| One-Time Customers | 1,623 |
+| Overall Repeat Purchase Rate | 72.39% |
+| 30-Day Repeat Purchase Rate | 23.23% |
+| 60-Day Repeat Purchase Rate | 38.20% |
+| 90-Day Repeat Purchase Rate | 47.07% |
+| Month 1 Customer Retention | 23.45% |
+| Month 3 Customer Retention | 24.86% |
+| Month 6 Customer Retention | 22.08% |
+| Month 12 Customer Retention | 22.69% |
+| Month 12 Revenue Retention | 33.50% |
+| Median Purchase Interval | 24.74 days |
+| Median Observed Customer Lifespan | 221 days |
+| Active Customers | 1,628 |
+| Long-Term Inactive Customers | 2,401 |
+| Repeat Customers Returning After 90+ Days | 3,056 |
+
+### Retention Visualizations
+
+#### Customer Retention Heatmap
+
+![Customer Retention Heatmap](reports/figures/customer_retention_heatmap.png)
+
+#### Revenue Retention Heatmap
+
+![Revenue Retention Heatmap](reports/figures/revenue_retention_heatmap.png)
+
+#### Repeat Purchase Behaviour
+
+![Repeat Purchase Rate](reports/figures/repeat_purchase_rate.png)
+
+#### Customer Inactivity Distribution
+
+![Customer Inactivity Distribution](reports/figures/customer_inactivity_distribution.png)
+
+#### Segment-Wise Retention
+
+![Segment Repeat Purchase Rate](reports/figures/segment_repeat_purchase_rate.png)
+
+### Business Recommendations
+
+- Encourage one-time buyers to make additional purchases within 90 days.
+- Provide loyalty rewards and VIP benefits to Champions.
+- Test targeted win-back campaigns for At-Risk Customers.
+- Personalize purchase reminders based on customer purchasing intervals.
+- Use cost-effective reactivation strategies for inactive customers.
+- Review cancellation history for Low Net Value / Review customers.
+
+### Deliverables
+
+- Retention and cohort analysis notebook.
+- Seven aggregate CSV reports and five PNG visualizations.
+- Customer-level retention features: 5,878 rows and 11 columns, stored locally in `data/processed/customer_retention_features.csv`.
+- All 13 exported files passed existence and nonempty-file checks.
+
+### Analytical Limitations
+
+- First observed purchase may not represent actual customer acquisition.
+- December 2011 is incomplete; later cohort ages contain fewer eligible cohorts.
+- Inactivity does not establish permanent churn, and historical reactivation counts do not estimate future return probabilities.
+- Revenue retention uses gross purchase value, not profit or net revenue.
+- Full-period RFM and lifecycle features are descriptive and must be recalculated at historical cutoff dates for churn modeling to avoid leakage.
+- Campaign recommendations require experimental validation.
+- The exported KPI summary and some visualizations use static verified values; dynamic generation is planned for dashboard integration.
+
 ## Project Structure
 
 ```text
@@ -375,7 +458,8 @@ RetainIQ/
 │   ├── 01_data_understanding.ipynb
 │   ├── 02_data_cleaning.ipynb
 │   ├── 03_exploratory_data_analysis.ipynb
-│   └── 04_rfm_customer_segmentation.ipynb
+│   ├── 04_rfm_customer_segmentation.ipynb
+│   └── 05_retention_cohort_analysis.ipynb
 ├── src/
 ├── models/
 ├── reports/
@@ -390,6 +474,14 @@ RetainIQ/
 │   │   └── cancellation_categories.csv
 │   ├── segmentation/
 │   │   └── segment_business_summary.csv
+│   ├── retention/
+│   │   ├── retention_kpis.csv
+│   │   ├── customer_retention_matrix.csv
+│   │   ├── revenue_retention_matrix.csv
+│   │   ├── monthly_acquisition.csv
+│   │   ├── cohort_sizes.csv
+│   │   ├── reactivation_summary.csv
+│   │   └── segment_retention_summary.csv
 │   └── figures/
 │       ├── monthly_sales.png
 │       ├── country_sales.png
@@ -399,7 +491,12 @@ RetainIQ/
 │       ├── cancellation_categories.png
 │       ├── rfm_segment_distribution.png
 │       ├── rfm_monetary_contribution.png
-│       └── rfm_pca_clusters.png
+│       ├── rfm_pca_clusters.png
+│       ├── customer_retention_heatmap.png
+│       ├── revenue_retention_heatmap.png
+│       ├── repeat_purchase_rate.png
+│       ├── customer_inactivity_distribution.png
+│       └── segment_repeat_purchase_rate.png
 ├── dashboard/
 ├── .gitignore
 ├── requirements.txt
@@ -410,14 +507,14 @@ Raw and processed datasets are excluded from version control to avoid committing
 
 ## Next Phase
 
-### Phase 5 – Retention and Cohort Analysis
+### Phase 6 – Customer Churn Prediction
 
-- Identify first purchase cohorts.
-- Calculate monthly customer retention and cohort sizes.
-- Build cohort retention matrices and heatmaps.
-- Analyze repeat purchase behaviour and retention trends.
-- Account for incomplete observation periods.
-- Document business insights and limitations.
+- Define churn using a future inactivity window.
+- Engineer customer features using historical cutoff dates to prevent data leakage.
+- Create chronological training and testing datasets.
+- Train and compare classification models using appropriate evaluation metrics.
+- Analyze feature importance and model explainability.
+- Generate customer churn probabilities and save model and preprocessing artifacts.
 
 ## Author
 
