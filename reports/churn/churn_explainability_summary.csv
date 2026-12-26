@@ -1,0 +1,12 @@
+Metric,Value
+Selected Model,Logistic Regression
+Total Input Features,38
+SHAP Background Samples,500
+Validation Customers Explained,4716
+Most Important Coefficient Feature,ActiveMonths
+Most Important SHAP Feature,ActiveMonths
+Highest Mean Absolute SHAP,0.2193
+High-Risk Example Probability,93.66%
+Low-Risk Example Probability,0.23%
+Classification Threshold,0.4
+Prediction Window (Days),90

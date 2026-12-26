@@ -1,0 +1,21 @@
+Metric,Value
+Prediction Date,2011-12-10
+Prediction Window (Days),90
+Selected Model,Logistic Regression
+Classification Threshold,0.4
+Total Customers,5878
+Total Input Features,38
+Predicted Churn Customers,4452
+Predicted Non-Churn Customers,1426
+Predicted Churn Rate (%),75.74
+Mean Churn Probability (%),59.41
+Median Churn Probability (%),67.72
+Low Risk Customers,1426
+Medium Risk Customers,942
+High Risk Customers,1967
+Critical Risk Customers,1543
+High and Critical Risk Customers,3510
+High and Critical Risk Percentage,59.71
+Total Historical Net Monetary (£),16351040.96
+Predicted Churn Historical Monetary (£),4115607.11
+Predicted Churn Monetary Share (%),25.17

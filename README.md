@@ -28,9 +28,9 @@ Source: https://archive.ics.uci.edu/dataset/502/online+retail+ii
 
 ## Technology Stack
 
-**Currently used:** Python, Pandas, NumPy, Matplotlib, Seaborn, SciPy, Scikit-learn, Joblib, Jupyter Notebook, Git and GitHub.
+**Currently used:** Python, Pandas, NumPy, Matplotlib, Seaborn, SciPy, Scikit-learn, Joblib, XGBoost, SHAP, Jupyter Notebook, Git and GitHub.
 
-**Planned:** SQL, XGBoost, SHAP, Plotly and Streamlit.
+**Planned:** SQL, Plotly and Streamlit.
 
 ## Project Progress
 
@@ -39,7 +39,7 @@ Source: https://archive.ics.uci.edu/dataset/502/online+retail+ii
 - [x] Phase 3: Exploratory Data Analysis
 - [x] Phase 4: RFM and Customer Segmentation
 - [x] Phase 5: Retention and Cohort Analysis
-- [ ] Phase 6: Churn Prediction
+- [x] Phase 6: Churn Prediction
 - [ ] Phase 7: Customer Lifetime Value
 - [ ] Phase 8: Retention Decision Engine
 - [ ] Phase 9: Interactive Dashboard
@@ -447,6 +447,146 @@ Customer-level data and model artifacts are stored locally and excluded from ver
 - Campaign recommendations require experimental validation.
 - The exported KPI summary and some visualizations use static verified values; dynamic generation is planned for dashboard integration.
 
+## Phase 6 – Customer Churn Prediction
+
+**Notebook:** `notebooks/06_customer_churn_prediction.ipynb`
+
+Developed an explainable customer churn classification model using historical retail transactions and a 90-day prediction horizon.
+
+### Target Definition and Temporal Validation
+
+- Churn = 1 when an existing customer makes no positive purchase in the 90 days following a historical cutoff; otherwise Churn = 0.
+- Constructed customer snapshots using only transactions strictly before each cutoff. Labels use the subsequent 90-day window.
+- Used eight monthly training cutoffs, one validation cutoff and one held-out historical test cutoff, with non-overlapping label windows across the three splits.
+- Included only customers observed before each cutoff; new customers appearing in the prediction window are excluded from that snapshot.
+- Fitted preprocessing and models on training data, selected models and thresholds using validation data, and evaluated the locked model on the test period.
+
+| Dataset | Cutoff dates | Customer snapshots |
+|---|---|---:|
+| Training | June 2010 – January 2011 (monthly) | 28,269 |
+| Validation | 2011-04-01 | 4,716 |
+| Test | 2011-07-01 | 5,041 |
+| Total labeled snapshots | | 38,026 |
+| Final scoring (unlabeled) | 2011-12-10 | 5,878 |
+
+Customers can appear at multiple historical cutoffs; snapshots are not independent unique customers.
+
+### Feature Engineering and Preprocessing
+
+Engineered 38 numerical features covering recency, frequency, tenure, gross and net spending, cancellation behavior, purchase intervals, recent activity windows (30/60/90/180 days), product diversity and purchase trends.
+
+- Applied log1p to 26 nonnegative features and signed log1p to four signed features; eight features were left unlogged.
+- Applied a training-fitted StandardScaler and preserved feature order in the saved configuration.
+- Validated missing values, infinite values, duplicate customer-cutoff pairs and historical feature boundaries.
+
+### Model Selection and Hyperparameter Tuning
+
+Compared five initial approaches: majority-class baseline, recency baseline, Logistic Regression, Random Forest and XGBoost.
+
+| Model | Configurations tested | Tuned validation ROC-AUC |
+|---|---:|---:|
+| Logistic Regression | 12 | 0.7974 |
+| Random Forest | 48 | 0.7925 |
+| XGBoost | 36 | 0.7918 |
+| Total | 96 | |
+
+Selected Logistic Regression (C = 0.001, class_weight = None) based on validation ROC-AUC. Evaluated 17 classification thresholds from 0.10 to 0.90 and selected 0.40 to prioritize recall while accepting additional false positives. This is a validation-based tradeoff, not a proven financial optimum.
+
+### Final Historical Test Performance
+
+| Metric | Result |
+|---|---:|
+| Accuracy | 77.58% |
+| Precision | 77.61% |
+| Recall | 92.78% |
+| F1-Score | 84.52% |
+| Balanced Accuracy | 70.46% |
+| ROC-AUC | Approximately 0.8211 |
+| Classification threshold | 0.40 |
+| Test customers | 5,041 |
+
+The model identified 3,085 of 3,325 actual churn cases, missed 240, and incorrectly flagged 890 non-churn customers. There were 826 true negatives.
+
+### Model Explainability
+
+Analyzed Logistic Regression coefficients and SHAP explanations on the validation set. Verified SHAP additivity and examined both global feature importance and individual high- and low-risk examples.
+
+| Feature | Mean absolute SHAP value |
+|---|---:|
+| ActiveMonths | 0.2193 |
+| MaximumPurchaseInterval | 0.2164 |
+| OrdersLast180Days | 0.1341 |
+| Frequency | 0.1105 |
+| OrdersLast90Days | 0.1062 |
+
+Feature importance describes model behavior, not causal effects.
+
+### Final Customer Risk Predictions
+
+Generated scores for all 5,878 observed customers as of December 10, 2011, for the following 90 days.
+
+| Risk category | Score range | Customers | Customer share | Recommended strategy |
+|---|---|---:|---:|---|
+| Low Risk | 0–<0.40 | 1,426 | 24.26% | Loyalty and engagement |
+| Medium Risk | 0.40–<0.60 | 942 | 16.03% | Personalized reminders |
+| High Risk | 0.60–<0.80 | 1,967 | 33.46% | Targeted retention offers |
+| Critical Risk | 0.80–1.00 | 1,543 | 26.25% | Selective win-back campaigns |
+
+- Predicted churn: 4,452 customers (75.74%); predicted non-churn: 1,426 (24.26%).
+- High and critical risk: 3,510 customers (59.71%).
+- Predicted churn customers account for £4,115,607.11 (25.17%) of £16,351,040.96 in historical net monetary value.
+- Historical spending is not predicted future revenue loss. Future value and intervention cost will be considered in subsequent phases.
+
+### Churn Visualizations
+
+#### Initial Model Comparison
+
+![Initial Model Comparison](reports/figures/churn_model_comparison.png)
+
+#### Tuned Model Comparison
+
+![Tuned Model Comparison](reports/figures/churn_tuned_model_comparison.png)
+
+#### Threshold Optimization
+
+![Threshold Optimization](reports/figures/churn_threshold_optimization.png)
+
+#### Final Test Confusion Matrix
+
+![Final Test Confusion Matrix](reports/figures/churn_test_confusion_matrix.png)
+
+#### SHAP Feature Importance
+
+![SHAP Feature Importance](reports/figures/churn_shap_feature_importance.png)
+
+#### Customer Risk Distribution
+
+![Customer Risk Distribution](reports/figures/churn_risk_distribution.png)
+
+### Saved Artifacts and Reproducibility
+
+| Artifact | Location |
+|---|---|
+| Trained Logistic Regression | `models/churn_logistic_model.pkl` |
+| Fitted scaler | `models/churn_scaler.pkl` |
+| Preprocessing configuration | `models/churn_preprocessing_config.json` |
+| Customer predictions (5,878 × 47) | `data/processed/customer_churn_predictions.csv` |
+| Aggregate reports (14 CSVs) | `reports/churn/` |
+| Visualizations (6 PNGs) | `reports/figures/` |
+
+All 24 exported files passed existence and nonempty-file checks. Reloaded model, scaler and configuration reproduced all 5,878 predictions with zero observed probability difference. This verifies reproducibility on prepared features, not predictive accuracy.
+
+Customer-level datasets and trained models are intended to remain local under the existing ignore rules. To regenerate them, obtain the source dataset, install the dependencies and execute the notebooks in order. A standalone raw-transaction inference pipeline is not yet provided.
+
+### Limitations
+
+- The 90-day inactivity definition is an operational proxy, not permanent churn; the horizon has not been established as optimal.
+- The final December 2011 scores have no observed future labels in this dataset.
+- Model probabilities have not been separately calibrated, and risk bands are manually defined.
+- Evaluation uses one held-out historical cutoff; performance may change over time.
+- The dataset has no campaign response labels, so proposed interventions are not experimentally validated.
+- Historical net monetary value is not profit or future customer lifetime value.
+
 ## Project Structure
 
 ```text
@@ -459,7 +599,8 @@ RetainIQ/
 │   ├── 02_data_cleaning.ipynb
 │   ├── 03_exploratory_data_analysis.ipynb
 │   ├── 04_rfm_customer_segmentation.ipynb
-│   └── 05_retention_cohort_analysis.ipynb
+│   ├── 05_retention_cohort_analysis.ipynb
+│   └── 06_customer_churn_prediction.ipynb
 ├── src/
 ├── models/
 ├── reports/
@@ -482,6 +623,21 @@ RetainIQ/
 │   │   ├── cohort_sizes.csv
 │   │   ├── reactivation_summary.csv
 │   │   └── segment_retention_summary.csv
+│   ├── churn/
+│   │   ├── churn_prediction_summary.csv
+│   │   ├── churn_risk_summary.csv
+│   │   ├── churn_prediction_distribution.csv
+│   │   ├── churn_feature_coefficients.csv
+│   │   ├── churn_shap_feature_importance.csv
+│   │   ├── churn_explainability_summary.csv
+│   │   ├── churn_model_comparison.csv
+│   │   ├── churn_logistic_tuning.csv
+│   │   ├── churn_rf_tuning.csv
+│   │   ├── churn_xgb_tuning.csv
+│   │   ├── churn_tuned_model_comparison.csv
+│   │   ├── churn_threshold_analysis.csv
+│   │   ├── churn_final_threshold_comparison.csv
+│   │   └── churn_final_model_performance.csv
 │   └── figures/
 │       ├── monthly_sales.png
 │       ├── country_sales.png
@@ -496,7 +652,13 @@ RetainIQ/
 │       ├── revenue_retention_heatmap.png
 │       ├── repeat_purchase_rate.png
 │       ├── customer_inactivity_distribution.png
-│       └── segment_repeat_purchase_rate.png
+│       ├── segment_repeat_purchase_rate.png
+│       ├── churn_model_comparison.png
+│       ├── churn_tuned_model_comparison.png
+│       ├── churn_threshold_optimization.png
+│       ├── churn_test_confusion_matrix.png
+│       ├── churn_shap_feature_importance.png
+│       └── churn_risk_distribution.png
 ├── dashboard/
 ├── .gitignore
 ├── requirements.txt
@@ -507,14 +669,13 @@ Raw and processed datasets are excluded from version control to avoid committing
 
 ## Next Phase
 
-### Phase 6 – Customer Churn Prediction
+### Phase 7 – Customer Lifetime Value (CLV)
 
-- Define churn using a future inactivity window.
-- Engineer customer features using historical cutoff dates to prevent data leakage.
-- Create chronological training and testing datasets.
-- Train and compare classification models using appropriate evaluation metrics.
-- Analyze feature importance and model explainability.
-- Generate customer churn probabilities and save model and preprocessing artifacts.
+- Define future customer value and an appropriate prediction horizon.
+- Prepare customer-level purchase and monetary features.
+- Evaluate probabilistic CLV methods such as BG/NBD and Gamma-Gamma, subject to their assumptions.
+- Validate forecasts against historical holdout data.
+- Combine estimated customer value with churn risk for the planned retention decision engine.
 
 ## Author
 
