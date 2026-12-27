@@ -28,7 +28,7 @@ Source: https://archive.ics.uci.edu/dataset/502/online+retail+ii
 
 ## Technology Stack
 
-**Currently used:** Python, Pandas, NumPy, Matplotlib, Seaborn, SciPy, Scikit-learn, Joblib, XGBoost, SHAP, Jupyter Notebook, Git and GitHub.
+**Currently used:** Python, Pandas, NumPy, Matplotlib, Seaborn, SciPy, Scikit-learn, Joblib, XGBoost, SHAP, Lifetimes, Dill, Autograd, Jupyter Notebook, Git and GitHub.
 
 **Planned:** SQL, Plotly and Streamlit.
 
@@ -40,7 +40,7 @@ Source: https://archive.ics.uci.edu/dataset/502/online+retail+ii
 - [x] Phase 4: RFM and Customer Segmentation
 - [x] Phase 5: Retention and Cohort Analysis
 - [x] Phase 6: Churn Prediction
-- [ ] Phase 7: Customer Lifetime Value
+- [x] Phase 7: Customer Lifetime Value
 - [ ] Phase 8: Retention Decision Engine
 - [ ] Phase 9: Interactive Dashboard
 - [ ] Phase 10: Deployment and Documentation
@@ -587,6 +587,104 @@ Customer-level datasets and trained models are intended to remain local under th
 - The dataset has no campaign response labels, so proposed interventions are not experimentally validated.
 - Historical net monetary value is not profit or future customer lifetime value.
 
+## Phase 7 – Customer Lifetime Value (CLV)
+
+Estimated future customer spending over a 90-day horizon using purchase behaviour and cancellation history.
+
+### Methodology
+
+- Aggregated 36,969 purchase invoices into 33,107 customer purchase days for 5,878 customers.
+- Engineered frequency (repeat purchase days), recency (days between first and last purchase), T (customer age) and average repeat-day monetary value, excluding the first purchase.
+- Fitted BG/NBD on all 5,878 customers and Gamma-Gamma on 4,189 repeat-day customers. Both final models used zero penalization; Gamma-Gamma q = 3.4841 satisfies the finite population mean condition.
+- Compared five forecasting strategies using historical temporal evaluation. Selected Recency_Adjusted with a 90-day recency half-life based on the lowest evaluation RMSE.
+- Refit probabilistic models using history strictly before December 10, 2011, and forecast the following 90 days (ending March 9, 2012, exclusive).
+- Adjusted gross forecasts using customer-specific historical cancellation rates capped at 100%.
+- Segmented customers using the 50th, 75th and 90th percentiles of positive adjusted CLV, with separate single-day and cancellation-review groups.
+
+### Temporal Strategy Comparison
+
+| Strategy | MAE (£) | RMSE (£) | Aggregate Bias |
+|---|---:|---:|---:|
+| Recency_Adjusted | 255.33 | 1,309.89 | -23.38% |
+| Hybrid_Balanced | 264.46 | 1,316.50 | -17.39% |
+| Hybrid_RMSE | 275.15 | 1,327.39 | -11.39% |
+| BGNBD_Historical | 291.68 | 1,348.39 | -3.40% |
+| BGNBD_GammaGamma | 296.20 | 1,360.99 | -2.99% |
+
+The comparison covers 5,041 customers. Hybrid_RMSE won on validation, while Recency_Adjusted won on the subsequent historical evaluation. Because the latter results were used for strategy selection, no untouched final test remains. These metrics describe historical gross spending forecasts, not independently validated cancellation-adjusted forecasts.
+
+### Final Business KPIs
+
+| Metric | Result |
+|---|---:|
+| Customers | 5,878 |
+| Prediction horizon | 90 days |
+| Expected purchase days (BG/NBD) | 4,654.09 |
+| Gross CLV | £2,013,822.10 |
+| Expected cancellation deduction | £145,935.76 |
+| Cancellation-adjusted CLV | £1,867,886.34 |
+| Alternative adjusted probabilistic CLV | £2,182,290.96 |
+| Cancellation adjustment impact | 7.25% |
+| Average adjusted CLV | £317.78 |
+| Median adjusted CLV | £26.78 |
+| Positive adjusted CLV customers | 4,184 |
+| Zero adjusted CLV customers | 1,694 |
+| VIP and high-value customers | 1,046 |
+| VIP and high-value contribution | 84.55% |
+| Top 20% customer contribution | 86.93% |
+
+### Customer Value Segmentation
+
+Positive adjusted CLV percentile thresholds: p50 = £108.03, p75 = £365.41, p90 = £898.57 (rounded for display).
+
+| Segment | Customers | Adjusted CLV Contribution | Recommended Action |
+|---|---:|---:|---|
+| VIP Value | 419 | 65.45% | Personalized retention and premium support |
+| High Value | 627 | 19.10% | Loyalty rewards and targeted offers |
+| Medium Value | 1,046 | 12.11% | Cross-selling and frequency improvement |
+| Low Value | 2,092 | 3.34% | Low-cost automated engagement |
+| Single-Day / Uncertain | 1,689 | 0.00% | Encourage a second purchase |
+| Cancellation Review | 5 | 0.00% | Review cancellation history |
+
+### Business Insights
+
+- VIP and high-value customers represent 17.80% of customers and £1,579,326.02 in predicted adjusted value (84.55% of the total).
+- The top 1% of customers account for 35.72% of predicted adjusted value.
+- Customer 16446 falls from £73,038.54 gross forecast to zero adjusted value because of historical cancellations, illustrating the importance of reviewing exceptional purchases.
+- Single-day customers receive zero primary forecasts but collectively have £151,958.05 in alternative adjusted probabilistic forecasts; zero primary value does not establish zero future spending.
+- Combine predicted value with churn risk and intervention cost in Phase 8; proposed campaigns require validation.
+
+### Business Visualization
+
+![90-Day Customer Lifetime Value Analysis](reports/figures/clv_retainiq_90_day_customer_lifetime_value_analysis.png)
+
+### Saved Artifacts and Reproducibility
+
+| Artifact | Location |
+|---|---|
+| Customer predictions (5,878 × 33) | `data/processed/customer_clv_predictions.csv` |
+| Business KPIs | `reports/clv/clv_business_kpis.csv` |
+| Business insights | `reports/clv/clv_business_insights.csv` |
+| Model limitations | `reports/clv/clv_model_limitations.csv` |
+| Segment summary | `reports/clv/clv_segment_summary.csv` |
+| Concentration summary | `reports/clv/clv_concentration_summary.csv` |
+| BG/NBD model | `models/clv_bgnbd_model.pkl` |
+| Gamma-Gamma model | `models/clv_gamma_gamma_model.pkl` |
+| Model configuration | `models/clv_model_config.json` |
+| Business visualization | `reports/figures/clv_retainiq_90_day_customer_lifetime_value_analysis.png` |
+
+All ten artifacts passed existence and nonempty-file checks. Models were serialized using Dill because standard Joblib serialization could not pickle the fitted BG/NBD object's local lambda. Reloaded models reproduced expected purchase days, monetary estimates and probabilistic gross CLV for all 5,878 customers. This verifies reproducibility of the probabilistic components, not future predictive accuracy or independent verification of the complete decision pipeline. Only load trusted serialized models.
+
+### Limitations
+
+- CLV is a 90-day spending estimate, not complete lifetime profit or discounted cash flow.
+- The primary strategy assigns zero to single-day customers and underestimated aggregate gross spending by 23.38% in historical evaluation.
+- Historical cancellation rates are assumed to remain relevant; the adjustment is a heuristic rather than a validated cancellation forecast.
+- No untouched final test remains after strategy selection; external validation is needed.
+- Actual spending after the final prediction date is unavailable.
+- Customer value concentration depends on model assumptions and exceptional historical purchases.
+- Customer-level predictions and trained models remain local under existing ignore rules.
+
 ## Project Structure
 
 ```text
@@ -600,7 +698,8 @@ RetainIQ/
 │   ├── 03_exploratory_data_analysis.ipynb
 │   ├── 04_rfm_customer_segmentation.ipynb
 │   ├── 05_retention_cohort_analysis.ipynb
-│   └── 06_customer_churn_prediction.ipynb
+│   ├── 06_customer_churn_prediction.ipynb
+│   └── Phase 7 CLV notebook (see notebooks directory)
 ├── src/
 ├── models/
 ├── reports/
@@ -638,6 +737,12 @@ RetainIQ/
 │   │   ├── churn_threshold_analysis.csv
 │   │   ├── churn_final_threshold_comparison.csv
 │   │   └── churn_final_model_performance.csv
+│   ├── clv/
+│   │   ├── clv_business_kpis.csv
+│   │   ├── clv_business_insights.csv
+│   │   ├── clv_model_limitations.csv
+│   │   ├── clv_segment_summary.csv
+│   │   └── clv_concentration_summary.csv
 │   └── figures/
 │       ├── monthly_sales.png
 │       ├── country_sales.png
@@ -658,7 +763,8 @@ RetainIQ/
 │       ├── churn_threshold_optimization.png
 │       ├── churn_test_confusion_matrix.png
 │       ├── churn_shap_feature_importance.png
-│       └── churn_risk_distribution.png
+│       ├── churn_risk_distribution.png
+│       └── clv_retainiq_90_day_customer_lifetime_value_analysis.png
 ├── dashboard/
 ├── .gitignore
 ├── requirements.txt
@@ -669,13 +775,14 @@ Raw and processed datasets are excluded from version control to avoid committing
 
 ## Next Phase
 
-### Phase 7 – Customer Lifetime Value (CLV)
+### Phase 8 – Customer Retention Decision Engine
 
-- Define future customer value and an appropriate prediction horizon.
-- Prepare customer-level purchase and monetary features.
-- Evaluate probabilistic CLV methods such as BG/NBD and Gamma-Gamma, subject to their assumptions.
-- Validate forecasts against historical holdout data.
-- Combine estimated customer value with churn risk for the planned retention decision engine.
+- Integrate RFM segments, retention features, churn scores and predicted customer value using customer IDs.
+- Align prediction dates and horizons and validate customer-level joins.
+- Define candidate interventions, assumed costs and incremental response scenarios.
+- Prioritize customers using value, risk, uncertainty and budget constraints without treating churn scores multiplied by CLV as validated incremental revenue.
+- Simulate campaign economics and compare decision policies under explicit assumptions; actual campaign response data is unavailable.
+- Export decision recommendations and aggregate reports for the planned dashboard.
 
 ## Author
 

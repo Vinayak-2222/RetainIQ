@@ -1,0 +1,7 @@
+Insight,Finding,RecommendedAction
+Customer Value Concentration,Top 20% of customers contribute 86.93% of predicted adjusted CLV.,Prioritize high-value customer retention.
+Priority Customer Opportunity,"1,046 VIP and high-value customers represent £1,579,326.02 in predicted adjusted CLV.",Combine customer value with churn risk.
+Cancellation Impact,"Historical cancellation adjustment reduces gross CLV by £145,935.76.",Consider cancellation history before allocating offers.
+Single-Day Customer Uncertainty,"1,689 single-day customers have zero primary CLV but £151,958.05 in alternative adjusted CLV.",Encourage second purchases and monitor behaviour.
+Cancellation Review,5 repeat customers have zero cancellation-adjusted CLV.,Manually review cancellation history.
+Prediction Uncertainty,"Primary adjusted CLV is £1,867,886.34, compared with alternative adjusted CLV of £2,182,290.96.",Use predictions as decision-support estimates.

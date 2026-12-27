@@ -1,0 +1,25 @@
+Metric,Value,Unit
+Total Customers,5878.0,Customers
+Prediction Horizon,90.0,Days
+Total Gross CLV,2013822.0970646413,GBP
+Total Adjusted CLV,1867886.3386815907,GBP
+Alternative Adjusted CLV,2182290.957011521,GBP
+Expected Cancellation Deduction,145935.75838305056,GBP
+CLV Reduction,7.246705585154089,Percent
+Average Adjusted CLV,317.775831691322,GBP
+Median Adjusted CLV,26.77580346904921,GBP
+Positive CLV Customers,4184.0,Customers
+Zero CLV Customers,1694.0,Customers
+VIP Customers,419.0,Customers
+VIP and High Value Customers,1046.0,Customers
+Priority Customer Percentage,17.79516842463423,Percent
+Priority Customer CLV,1579326.0153234098,GBP
+Priority Customer CLV Contribution,84.55150522906789,Percent
+Single-Day Customers,1689.0,Customers
+Single-Day Alternative Adjusted CLV,151958.04554143286,GBP
+Cancellation Review Customers,5.0,Customers
+Top 1% CLV Contribution,35.717165534041776,Percent
+Top 5% CLV Contribution,58.53176635669408,Percent
+Top 10% CLV Contribution,72.41856433018316,Percent
+Top 20% CLV Contribution,86.92556278476154,Percent
+Top 50% CLV Contribution,99.49325854778327,Percent

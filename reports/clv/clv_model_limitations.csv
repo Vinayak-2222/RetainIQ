@@ -1,0 +1,9 @@
+Limitation,Description
+90-day prediction horizon,"CLV represents spending over 90 days, not entire lifetime value."
+Single-day customer limitation,Primary strategy assigns zero value to customers without repeat purchase days.
+Aggregate underprediction,Primary strategy underestimated temporal evaluation spending by approximately 23.38%.
+Cancellation adjustment assumption,Historical cancellation rates are assumed to remain relevant in the future; this heuristic is not validated.
+No untouched final test,Temporal test results were used for strategy selection. No untouched final test remains.
+Gross spending rather than profit,Cost and profit margin information is unavailable.
+Future outcomes unavailable,Actual spending after the final prediction date is unavailable in the dataset.
+Customer value concentration,Primary model assumptions influence the distribution of predicted customer value.
