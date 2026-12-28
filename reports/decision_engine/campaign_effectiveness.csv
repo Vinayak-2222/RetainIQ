@@ -1,0 +1,10 @@
+ActionID,CampaignAction,EligibleCustomers,CostPerCustomer,PessimisticUplift,RealisticUplift,OptimisticUplift,EffectivenessSource,EffectivenessMetric
+A00,No Intervention,5873,0.0,0.0,0.0,0.0,Simulated Business Assumption,Incremental Revenue Uplift
+A01,Automated Email,5873,0.1,0.005,0.02,0.04,Simulated Business Assumption,Incremental Revenue Uplift
+A02,Personalized Reminder,4019,0.5,0.02,0.05,0.08,Simulated Business Assumption,Incremental Revenue Uplift
+A03,Second Purchase Offer,1689,3.0,0.03,0.1,0.16,Simulated Business Assumption,Incremental Revenue Uplift
+A04,Discount Coupon,4447,5.0,0.04,0.12,0.2,Simulated Business Assumption,Incremental Revenue Uplift
+A05,Loyalty Rewards,1046,8.0,0.03,0.08,0.14,Simulated Business Assumption,Incremental Revenue Uplift
+A06,Personalized Win-Back,124,12.0,0.05,0.18,0.28,Simulated Business Assumption,Incremental Revenue Uplift
+A07,Premium Support,663,20.0,0.04,0.15,0.25,Simulated Business Assumption,Incremental Revenue Uplift
+A08,Manual Review,5,10.0,0.0,0.0,0.0,Simulated Business Assumption,Incremental Revenue Uplift

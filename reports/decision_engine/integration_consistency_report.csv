@@ -1,0 +1,18 @@
+Validation,MatchingCustomers,MismatchedCustomers,Status
+RFM vs Retention - Monetary,5878,0,Passed
+RFM vs Retention - Segment,5878,0,Passed
+RFM vs Churn - Frequency,5878,0,Passed
+RFM vs Churn - Recency,5878,0,Passed
+Retention vs Churn - FirstPurchase,5878,0,Passed
+Retention vs Churn - LastPurchase,5878,0,Passed
+Retention vs Churn - CustomerLifespan,5878,0,Passed
+Retention vs CLV - DaysSinceLastPurchase,5878,0,Passed
+Churn vs CLV - CancellationFrequency,5878,0,Passed
+Churn vs CLV - CancellationValue,5878,0,Passed
+Churn vs CLV - GrossMonetary,5878,0,Passed
+Churn vs CLV - NetMonetary,5878,0,Passed
+Churn vs CLV - PredictionDate,5878,0,Passed
+RFM Frequency vs Retention TotalOrders,5878,0,Passed
+RFM Monetary vs Churn NetMonetary,5878,0,Passed
+Churn vs CLV - Prediction Horizon,5878,0,Passed
+Churn vs CLV - Historical Cancellation Rate,5878,0,Passed

@@ -1,0 +1,11 @@
+index,CampaignAction_Initial,CampaignAction_Optimized,TotalCustomers,TotalCostSavings,TotalNetBenefitReduction
+8,Premium Support,Personalized Reminder,37,721.5,33.792423778459195
+1,Discount Coupon,Personalized Reminder,47,211.5,12.100129671745428
+9,Second Purchase Offer,Personalized Reminder,49,122.5,7.064377189484075
+4,Loyalty Rewards,Personalized Reminder,10,75.0,3.311650002415192
+2,Discount Coupon,Second Purchase Offer,32,64.0,3.56347295197245
+7,Premium Support,Discount Coupon,3,45.0,2.816745074964359
+5,Personalized Reminder,Automated Email,87,34.800000000000004,1.7793218079910704
+3,Loyalty Rewards,Automated Email,3,23.700000000000003,1.5390385789363386
+6,Personalized Win-Back,Discount Coupon,1,7.0,0.36185376348825926
+0,Automated Email,No Intervention,58,5.800000000000001,0.29830183195027304

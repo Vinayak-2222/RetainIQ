@@ -1,0 +1,26 @@
+Category,KPI,Value,Unit,EstimateType
+Customer Coverage,Total Customers,5878.0,Customers,Model Output / Simulated Assumptions
+Customer Coverage,Active Campaign Customers,4682.0,Customers,Model Output / Simulated Assumptions
+Customer Coverage,No Intervention Customers,1191.0,Customers,Model Output / Simulated Assumptions
+Customer Coverage,Manual Review Customers,5.0,Customers,Model Output / Simulated Assumptions
+Customer Coverage,Campaign Coverage,79.65294317795168,%,Model Output / Simulated Assumptions
+Financial Performance,Available Budget,10000.0,GBP,Model Output / Simulated Assumptions
+Financial Performance,Campaign Cost,9999.9,GBP,Model Output / Simulated Assumptions
+Financial Performance,Remaining Budget,0.1000000000003638,GBP,Model Output / Simulated Assumptions
+Financial Performance,Budget Utilization,99.999,%,Model Output / Simulated Assumptions
+Financial Performance,Expected Incremental Revenue,179378.00398732995,GBP,Model Output / Simulated Assumptions
+Financial Performance,Expected Contribution,53813.401196198975,GBP,Model Output / Simulated Assumptions
+Financial Performance,Expected Net Benefit,43813.50119619898,GBP,Model Output / Simulated Assumptions
+Financial Performance,Expected ROI,438.13939335592335,%,Model Output / Simulated Assumptions
+Financial Performance,Average Active Campaign Cost,2.1251388295600173,GBP,Model Output / Simulated Assumptions
+Financial Performance,Average Net Benefit Per Customer,7.453811023511225,GBP,Model Output / Simulated Assumptions
+Strategy Comparison,Best Baseline Net Benefit,41900.53,GBP,Model Output / Simulated Assumptions
+Strategy Comparison,Additional Net Benefit,1912.9711961989815,GBP,Model Output / Simulated Assumptions
+Strategy Comparison,Baseline Improvement,4.565505964241936,%,Model Output / Simulated Assumptions
+Strategy Comparison,Unconstrained Net Benefit,43880.12851085038,GBP,Model Output / Simulated Assumptions
+Strategy Comparison,Net Benefit Preserved,99.84816062096326,%,Model Output / Simulated Assumptions
+Financial Risk,Break-Even Incremental Revenue,33333.0,GBP,Model Output / Simulated Assumptions
+Financial Risk,Break-Even Effectiveness,18.582545941560607,%,Model Output / Simulated Assumptions
+Financial Risk,Break-Even Contribution Margin,5.574763782468181,%,Model Output / Simulated Assumptions
+Model Configuration,Assumed Contribution Margin,30.0,%,Model Output / Simulated Assumptions
+Model Configuration,Prediction Horizon,90.0,Days,Model Output / Simulated Assumptions

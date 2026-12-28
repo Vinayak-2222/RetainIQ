@@ -1,0 +1,10 @@
+ActionID,CampaignAction,InterventionLevel,EligibleCustomers,IneligibleCustomers,EligibilityPct
+A00,No Intervention,None,5873,5,99.91493705341952
+A01,Automated Email,Low,5873,5,99.91493705341952
+A02,Personalized Reminder,Low,4019,1859,68.37359646138142
+A03,Second Purchase Offer,Medium,1689,4189,28.73426335488261
+A04,Discount Coupon,Medium,4447,1431,75.65498468866961
+A05,Loyalty Rewards,Medium,1046,4832,17.79516842463423
+A06,Personalized Win-Back,High,124,5754,2.109561075195645
+A07,Premium Support,High,663,5215,11.279346716570263
+A08,Manual Review,Manual,5,5873,0.08506294658046955

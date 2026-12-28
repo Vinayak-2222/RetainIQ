@@ -1,0 +1,5 @@
+RiskCategory,VIP Value,High Value,Medium Value,Low Value,Single-Day / Uncertain,Cancellation Review
+Low Risk,403,551,446,25,1,0
+Medium Risk,16,73,479,356,17,1
+High Risk,0,3,120,1254,589,1
+Critical Risk,0,0,1,457,1082,3

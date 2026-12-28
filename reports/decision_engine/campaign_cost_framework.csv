@@ -1,0 +1,10 @@
+ActionID,CampaignAction,InterventionLevel,ActionType,CostPerCustomer,CostDescription,Currency,CostSource
+A00,No Intervention,None,Monitoring,0.0,No additional campaign expenditure,GBP,Simulated Business Assumption
+A01,Automated Email,Low,Engagement,0.1,Automated email delivery cost,GBP,Simulated Business Assumption
+A02,Personalized Reminder,Low,Engagement,0.5,Personalization and communication cost,GBP,Simulated Business Assumption
+A03,Second Purchase Offer,Medium,Customer Development,3.0,Expected second-purchase incentive cost,GBP,Simulated Business Assumption
+A04,Discount Coupon,Medium,Reactivation,5.0,Expected discount and delivery cost,GBP,Simulated Business Assumption
+A05,Loyalty Rewards,Medium,Retention,8.0,Expected loyalty reward cost,GBP,Simulated Business Assumption
+A06,Personalized Win-Back,High,Reactivation,12.0,Personalized outreach and incentive cost,GBP,Simulated Business Assumption
+A07,Premium Support,High,Retention,20.0,Dedicated customer support cost,GBP,Simulated Business Assumption
+A08,Manual Review,Manual,Investigation,10.0,Employee investigation and review cost,GBP,Simulated Business Assumption

@@ -1,0 +1,29 @@
+Validation,Status
+Correct dataset shape,Passed
+Unique customer IDs,Passed
+No duplicate column names,Passed
+No missing values,Passed
+No infinite numeric values,Passed
+All original customers preserved,Passed
+Valid RFM recency,Passed
+Valid RFM frequency,Passed
+Valid purchase date sequence,Passed
+Purchases before prediction date,Passed
+Correct customer tenure,Passed
+Correct historical net monetary,Passed
+Valid churn probability range,Passed
+Valid predicted churn labels,Passed
+Correct churn threshold classification,Passed
+Correct risk categories,Passed
+Non-negative gross CLV,Passed
+Non-negative adjusted CLV,Passed
+Non-negative alternative CLV,Passed
+Adjusted CLV does not exceed gross CLV,Passed
+Valid cancellation adjustment rate,Passed
+Correct adjusted CLV calculation,Passed
+Valid CLV repeat frequency,Passed
+CLV recency does not exceed customer age,Passed
+Correct prediction date,Passed
+Correct churn prediction horizon,Passed
+Correct CLV prediction horizon,Passed
+Matching prediction horizons,Passed

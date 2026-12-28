@@ -1,0 +1,13 @@
+BusinessMetric,IntegratedValue,OriginalValue,Difference,Status
+Total Customers,5878.0,5878.0,0.0,Passed
+Total Purchase Orders,36969.0,36969.0,0.0,Passed
+Historical Gross Revenue,17374804.268,17374804.268,0.0,Passed
+Historical Cancellation Value,1023763.3100000003,1023763.3100000003,0.0,Passed
+Historical Net Revenue,16351040.957999999,16351040.957999999,0.0,Passed
+Predicted Churn Customers,4452.0,4452.0,0.0,Passed
+Average Churn Probability,0.5940999176909054,0.5940999176909054,0.0,Passed
+Expected Future Purchase Days,4654.087834056078,4654.087834056078,0.0,Passed
+Gross CLV - 90 Days,2013822.0970646413,2013822.0970646413,0.0,Passed
+Expected Future Cancellation Value,145935.7583830506,145935.7583830506,0.0,Passed
+Adjusted CLV - 90 Days,1867886.3386815907,1867886.3386815907,0.0,Passed
+Alternative Adjusted CLV - 90 Days,2182290.957011521,2182290.957011521,0.0,Passed

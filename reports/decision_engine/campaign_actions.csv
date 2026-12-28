@@ -1,0 +1,10 @@
+ActionID,CampaignAction,CampaignObjective,InterventionLevel,ActionType
+A00,No Intervention,Monitor without unnecessary spending,None,Monitoring
+A01,Automated Email,Maintain basic customer engagement,Low,Engagement
+A02,Personalized Reminder,Encourage another purchase,Low,Engagement
+A03,Second Purchase Offer,Convert single-day customers into repeat customers,Medium,Customer Development
+A04,Discount Coupon,Encourage customer reactivation,Medium,Reactivation
+A05,Loyalty Rewards,Strengthen valuable customer relationships,Medium,Retention
+A06,Personalized Win-Back,Recover inactive valuable customers,High,Reactivation
+A07,Premium Support,Protect important customer relationships,High,Retention
+A08,Manual Review,Investigate unusual cancellation behaviour,Manual,Investigation

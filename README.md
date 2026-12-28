@@ -41,7 +41,7 @@ Source: https://archive.ics.uci.edu/dataset/502/online+retail+ii
 - [x] Phase 5: Retention and Cohort Analysis
 - [x] Phase 6: Churn Prediction
 - [x] Phase 7: Customer Lifetime Value
-- [ ] Phase 8: Retention Decision Engine
+- [x] Phase 8: Retention Decision Engine
 - [ ] Phase 9: Interactive Dashboard
 - [ ] Phase 10: Deployment and Documentation
 - [ ] Phase 11: Resume and Interview Preparation
@@ -685,6 +685,138 @@ All ten artifacts passed existence and nonempty-file checks. Models were seriali
 - Customer value concentration depends on model assumptions and exceptional historical purchases.
 - Customer-level predictions and trained models remain local under existing ignore rules.
 
+## Phase 8 – Retention Decision Engine
+
+**Notebook:** `notebooks/08_retention_decision_engine.ipynb`
+
+Integrated predictive analytics with business rules and Mixed-Integer Linear Programming (MILP) to recommend customer-specific retention actions under a fixed campaign budget.
+
+### Decision Pipeline
+
+1. Merge RFM segmentation, retention features, churn scores and 90-day CLV predictions by customer ID.
+2. Construct risk-value matrices and retention priority scores for 5,878 customers.
+3. Use adjusted CLV as an opportunity-value proxy, with alternative probabilistic estimates for single-day customers and mandatory review for exceptional cancellation cases.
+4. Define nine actions, eligibility rules, campaign costs and simulated incremental revenue uplift.
+5. Calculate candidate-level financial estimates and optimize campaign allocation using SciPy MILP.
+6. Compare four baseline strategies, evaluate three financial scenarios and test sensitivity to assumptions and budget.
+7. Export customer decisions, aggregate reports, configuration and a reusable optimization module.
+
+### Financial Framework
+
+- Adjusted uplift = assumed campaign uplift × risk multiplier × value multiplier.
+- Expected incremental revenue = opportunity value × adjusted uplift.
+- Expected contribution = incremental revenue × assumed contribution margin (30% in the primary scenario).
+- Expected net benefit = expected contribution − campaign cost.
+- Expected ROI (%) = expected net benefit / campaign cost × 100, where cost is positive.
+
+The opportunity value is a forecasting proxy, not guaranteed recoverable revenue. Uplift and multipliers are simulated assumptions, not causal estimates learned from campaign responses.
+
+### MILP Budget Optimization
+
+The optimization maximizes total simulated expected net benefit using binary customer-action decisions. Each customer receives exactly one eligible action, total campaign cost cannot exceed the available budget, unprofitable active campaigns are filtered, and mandatory manual reviews are preserved. No intervention has zero cost and benefit.
+
+- Candidate customer-action records: 23,739
+- Unique customers: 5,878
+- Primary budget: £10,000
+- Solver status: successful; reported MIP gap: 0.00
+- Best evaluated baseline: Value-Based strategy
+
+### Final Simulated Business KPIs
+
+| Metric | Result |
+|---|---:|
+| Total customers | 5,878 |
+| Active campaign customers | 4,682 |
+| No intervention | 1,191 |
+| Mandatory manual reviews | 5 |
+| Campaign coverage | 79.65% |
+| Available budget | £10,000.00 |
+| Campaign cost | £9,999.90 |
+| Remaining budget | £0.10 |
+| Expected incremental revenue | £179,378.00 |
+| Expected contribution | £53,813.40 |
+| Expected net benefit | £43,813.50 |
+| Expected ROI | 438.14% |
+| Best baseline net benefit | £41,900.53 |
+| Additional net benefit over best baseline | £1,912.97 |
+| Baseline improvement | 4.57% |
+| Unconstrained net benefit | £43,880.13 |
+| Unconstrained net benefit preserved | 99.85% |
+
+### Selected Campaign Actions
+
+| Action | Customers |
+|---|---:|
+| Personalized Reminder | 2,104 |
+| Automated Email | 1,559 |
+| No Intervention | 1,191 |
+| Second Purchase Offer | 299 |
+| Discount Coupon | 273 |
+| Premium Support | 241 |
+| Loyalty Rewards | 203 |
+| Manual Review | 5 |
+| Personalized Win-Back | 3 |
+
+### Scenario and Sensitivity Analysis
+
+| Scenario | Expected net benefit (rounded) |
+|---|---:|
+| Pessimistic | £7,096 |
+| Realistic | £43,814 |
+| Optimistic | £80,270 |
+
+| Available budget | Optimized net benefit (rounded) | Active campaign coverage |
+|---|---:|---:|
+| £1,000 | £30,295 | 38.52% |
+| £2,500 | £37,074 | 51.97% |
+| £10,000 | £43,814 | 79.65% |
+| £20,000 | £43,880 | 80.64% |
+| £30,000 | £43,880 | 80.64% |
+
+- Break-even incremental revenue: £33,333.00.
+- Break-even campaign effectiveness: 18.58% of assumed base effectiveness.
+- Break-even contribution margin: 5.57%.
+- Effectiveness, margin and cost sensitivity hold decisions fixed; budget sensitivity reoptimizes decisions.
+- Under the modeled assumptions, increasing the budget beyond £10,000 produces little additional benefit.
+
+### Business Dashboard
+
+![Retention Decision Engine Business Dashboard](reports/figures/decision_engine_final_business_dashboard.png)
+
+### Business Recommendations
+
+- Evaluate campaign costs and expected contribution together rather than ranking customers solely by churn risk or value.
+- Prioritize cost-effective personalized engagement and selective premium support.
+- Avoid unnecessary interventions and review exceptional cancellation histories separately.
+- Validate uplift through randomized A/B tests before using the simulated financial estimates for operational decisions.
+
+### Saved Artifacts and Reproducibility
+
+| Artifact | Location |
+|---|---|
+| Unified customer intelligence (5,878 × 65) | `data/processed/customer_intelligence.csv` |
+| Final customer decisions (5,878 × 41) | `data/processed/customer_retention_decisions.csv` |
+| Campaign candidates (23,739 × 40) | `data/processed/retention_campaign_candidates.csv` |
+| Aggregate reports (25 CSVs) | `reports/decision_engine/` |
+| Verified visualizations (4 PNGs) | `reports/figures/` |
+| Reusable optimization engine | `src/retention_decision_engine.py` |
+| Configuration | `models/decision_engine_config.json` |
+
+The reusable function `optimize_retention_campaigns(candidates, budget)` supports custom budgets using prepared candidate records. Testing with the saved candidate CSV reproduced all 5,878 customer decisions and the original financial metrics. Final decision validation passed 25/25 checks, aggregate export validation passed 11/11, and saved-dataset integration passed 10/10. All 34 inventoried artifacts were verified.
+
+### Assumptions and Limitations
+
+- Historical retail transactions are real; churn and CLV are predictive estimates, not observed future outcomes.
+- Campaign effectiveness, costs and risk/value multipliers are assumed; actual customer response data is unavailable.
+- A uniform 30% contribution margin is assumed in the primary scenario.
+- Churn scores are not separately calibrated; 90-day inactivity does not establish permanent churn.
+- Single-day customer forecasts and historical cancellation adjustments are uncertain.
+- The optimization permits one action per customer and does not model all operational capacity or contact constraints.
+- Historical UK retail behavior may not generalize to current businesses.
+- Individual sensitivity tests do not capture all joint uncertainty.
+- The reported ROI and net benefit are simulated, not realized business profits. Reproducibility and solver success do not establish real-world effectiveness.
+- Customer-level datasets and generated configuration remain local under existing ignore rules; the reusable source module and aggregate reports are intended for version control.
+
 ## Project Structure
 
 ```text
@@ -699,8 +831,10 @@ RetainIQ/
 │   ├── 04_rfm_customer_segmentation.ipynb
 │   ├── 05_retention_cohort_analysis.ipynb
 │   ├── 06_customer_churn_prediction.ipynb
-│   └── Phase 7 CLV notebook (see notebooks directory)
+│   ├── 07_customer_lifetime_value.ipynb
+│   └── 08_retention_decision_engine.ipynb
 ├── src/
+│   └── retention_decision_engine.py
 ├── models/
 ├── reports/
 │   ├── eda/
@@ -743,6 +877,7 @@ RetainIQ/
 │   │   ├── clv_model_limitations.csv
 │   │   ├── clv_segment_summary.csv
 │   │   └── clv_concentration_summary.csv
+│   ├── decision_engine/ (25 aggregate CSV reports)
 │   └── figures/
 │       ├── monthly_sales.png
 │       ├── country_sales.png
@@ -764,7 +899,8 @@ RetainIQ/
 │       ├── churn_test_confusion_matrix.png
 │       ├── churn_shap_feature_importance.png
 │       ├── churn_risk_distribution.png
-│       └── clv_retainiq_90_day_customer_lifetime_value_analysis.png
+│       ├── clv_retainiq_90_day_customer_lifetime_value_analysis.png
+│       └── decision_engine_*.png (Phase 8 visualizations)
 ├── dashboard/
 ├── .gitignore
 ├── requirements.txt
@@ -775,14 +911,13 @@ Raw and processed datasets are excluded from version control to avoid committing
 
 ## Next Phase
 
-### Phase 8 – Customer Retention Decision Engine
+### Phase 9 – Interactive Streamlit Dashboard
 
-- Integrate RFM segments, retention features, churn scores and predicted customer value using customer IDs.
-- Align prediction dates and horizons and validate customer-level joins.
-- Define candidate interventions, assumed costs and incremental response scenarios.
-- Prioritize customers using value, risk, uncertainty and budget constraints without treating churn scores multiplied by CLV as validated incremental revenue.
-- Simulate campaign economics and compare decision policies under explicit assumptions; actual campaign response data is unavailable.
-- Export decision recommendations and aggregate reports for the planned dashboard.
+- Build an interactive dashboard integrating historical analytics, customer segments, retention, churn and CLV.
+- Display customer-level recommendations and aggregate campaign performance.
+- Integrate the reusable decision engine with adjustable campaign budgets and scenario assumptions.
+- Clearly distinguish historical observations, predictive estimates and simulated financial outcomes.
+- Validate dashboard inputs, outputs and integration before deployment.
 
 ## Author
 
