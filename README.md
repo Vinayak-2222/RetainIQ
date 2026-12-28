@@ -28,9 +28,9 @@ Source: https://archive.ics.uci.edu/dataset/502/online+retail+ii
 
 ## Technology Stack
 
-**Currently used:** Python, Pandas, NumPy, Matplotlib, Seaborn, SciPy, Scikit-learn, Joblib, XGBoost, SHAP, Lifetimes, Dill, Autograd, Jupyter Notebook, Git and GitHub.
+**Currently used:** Python, Pandas, NumPy, Matplotlib, Seaborn, SciPy, Scikit-learn, Joblib, XGBoost, SHAP, Lifetimes, Dill, Autograd, Jupyter Notebook, Plotly, Streamlit, Git and GitHub.
 
-**Planned:** SQL, Plotly and Streamlit.
+**Planned:** SQL.
 
 ## Project Progress
 
@@ -42,7 +42,7 @@ Source: https://archive.ics.uci.edu/dataset/502/online+retail+ii
 - [x] Phase 6: Churn Prediction
 - [x] Phase 7: Customer Lifetime Value
 - [x] Phase 8: Retention Decision Engine
-- [ ] Phase 9: Interactive Dashboard
+- [x] Phase 9: Interactive Dashboard
 - [ ] Phase 10: Deployment and Documentation
 - [ ] Phase 11: Resume and Interview Preparation
 
@@ -817,6 +817,70 @@ The reusable function `optimize_retention_campaigns(candidates, budget)` support
 - The reported ROI and net benefit are simulated, not realized business profits. Reproducibility and solver success do not establish real-world effectiveness.
 - Customer-level datasets and generated configuration remain local under existing ignore rules; the reusable source module and aggregate reports are intended for version control.
 
+## Phase 9 – Interactive Streamlit Dashboard
+
+Developed a multi-page business intelligence application integrating the analytical and predictive outputs of Phases 1–8 for 5,878 customers.
+
+### Dashboard Modules
+
+| Module | Functionality |
+|---|---|
+| Executive Overview | Business KPIs and executive insights |
+| Sales Analytics | Sales trends, products and geographical performance |
+| Customer Segmentation | RFM and K-Means segmentation |
+| Retention Analysis | Cohorts, repeat purchases and lifecycle analysis |
+| Churn Intelligence | 90-day inactivity predictions and risk analysis |
+| Customer Lifetime Value | Forecast customer spending and value segments |
+| Customer Explorer | Individual customer intelligence and recommendations |
+| Retention Campaigns | Campaign allocations and simulated profitability |
+| Budget Optimization | Live MILP optimization using prepared campaign candidates |
+| Scenario & Sensitivity | Financial simulations and break-even analysis |
+| System Health | Dataset integrity and business consistency validation |
+
+### Key Features
+
+- Interactive Plotly charts, KPI cards, filters and customer search.
+- Centralized data loading, caching and reusable dashboard components.
+- Live budget optimization and interactive financial sensitivity simulation.
+- CSV report downloads and system validation.
+- Historical snapshot dated December 10, 2011, with a 90-day prediction horizon and GBP reporting.
+
+### Application Testing
+
+| Validation category | Result |
+|---|---|
+| Initial automated dashboard tests | 10/10 passed |
+| Data and KPI consistency | 32/32 passed |
+| Filters and customer search | 12/12 passed (manual) |
+| Live budget optimization | 11/11 passed (manual) |
+| Financial simulator | 15/15 passed (manual) |
+| CSV downloads | Manually verified |
+| Final automated application verification | 11/11 passed |
+| System Health | 43/43 passed |
+
+Updated 60 deprecated Streamlit parameter occurrences and successfully reran the main application and all ten business pages. Environment dependency and syntax checks also passed. These checks verify local application behavior, not production readiness or predictive accuracy.
+
+### Run the Dashboard Locally
+
+From the project root, install dependencies and regenerate the required datasets and configuration by executing the Phase 1–8 notebooks in order using the original dataset. Then launch:
+
+```bash
+python -m streamlit run dashboard/app.py
+```
+
+Open http://localhost:8501 in your browser.
+
+### Limitations
+
+- Churn represents predicted 90-day purchase inactivity, not permanent customer loss.
+- CLV is a forecast of spending, not lifetime profit.
+- Campaign effectiveness, incremental revenue, net benefit and ROI are simulated, not experimentally validated or realized outcomes.
+- The financial simulator holds campaign assignments fixed; live budget optimization recomputes assignments using prepared candidates.
+- Generated customer-level datasets and model artifacts remain local under existing ignore rules. A fresh clone requires artifact regeneration before the dashboard can run.
+- Deployment and reproducibility improvements remain for Phase 10.
+
+**Phase 9 status:** Dashboard implementation and local testing completed.
+
 ## Project Structure
 
 ```text
@@ -902,6 +966,11 @@ RetainIQ/
 │       ├── clv_retainiq_90_day_customer_lifetime_value_analysis.png
 │       └── decision_engine_*.png (Phase 8 visualizations)
 ├── dashboard/
+│   ├── app.py
+│   ├── components/
+│   ├── pages/ (10 business pages)
+│   └── utils/
+├── .streamlit/
 ├── .gitignore
 ├── requirements.txt
 └── README.md
@@ -911,13 +980,12 @@ Raw and processed datasets are excluded from version control to avoid committing
 
 ## Next Phase
 
-### Phase 9 – Interactive Streamlit Dashboard
+### Phase 10 – Deployment and Documentation
 
-- Build an interactive dashboard integrating historical analytics, customer segments, retention, churn and CLV.
-- Display customer-level recommendations and aggregate campaign performance.
-- Integrate the reusable decision engine with adjustable campaign budgets and scenario assumptions.
-- Clearly distinguish historical observations, predictive estimates and simulated financial outcomes.
-- Validate dashboard inputs, outputs and integration before deployment.
+- Prepare a reproducible application setup and artifact regeneration workflow.
+- Review deployment dependencies, data handling and configuration.
+- Deploy the dashboard and verify its behavior in the target environment.
+- Document setup instructions, limitations and deployment details.
 
 ## Author
 

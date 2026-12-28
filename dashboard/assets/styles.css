@@ -1,0 +1,74 @@
+
+/* Main application container */
+.block-container {
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+    max-width: 1600px;
+}
+
+/* Headings */
+h1, h2, h3 {
+    letter-spacing: -0.025em;
+}
+
+/* Metric cards */
+[data-testid="stMetric"] {
+    background-color: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 12px;
+    padding: 18px;
+    box-shadow: 0 2px 5px rgba(15, 23, 42, 0.04);
+}
+
+[data-testid="stMetricLabel"] {
+    color: #64748B;
+    font-weight: 500;
+}
+
+[data-testid="stMetricValue"] {
+    color: #0F172A;
+    font-weight: 700;
+}
+
+/* Data tables */
+[data-testid="stDataFrame"] {
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+/* Buttons */
+.stButton > button {
+    border-radius: 8px;
+    font-weight: 600;
+}
+
+/* Sidebar branding */
+.retainiq-brand {
+    font-size: 30px;
+    font-weight: 800;
+    color: #FFFFFF;
+    letter-spacing: -1px;
+}
+
+.retainiq-subtitle {
+    font-size: 11px;
+    color: #A7D4D0;
+    letter-spacing: 1px;
+    margin-bottom: 16px;
+}
+
+/* Page descriptions */
+.page-description {
+    color: #64748B;
+    font-size: 15px;
+    margin-bottom: 20px;
+}
+
+/* Footer */
+.retainiq-footer {
+    color: #64748B;
+    font-size: 12px;
+    text-align: center;
+    padding: 16px 0;
+    border-top: 1px solid #E2E8F0;
+}
